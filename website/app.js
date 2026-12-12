@@ -9,14 +9,16 @@
   const tabs = [...document.querySelectorAll('[data-buyer]')];
   const buyerContent = {
     direct: {
-      title: 'Buy drones for your operation.',
-      description: 'If your company needs aerial inspection, mapping, or a fleet, tell us what the aircraft must do. Discuss the right configuration, a useful demonstration, and a quote before you decide to buy.',
-      points: ['Match aircraft and payload needs to your work', 'Plan a demonstration for your site or workflow', 'Ask about pricing, training, and support']
+      title: 'Explore a direct purchase for your business.',
+      description: 'Considering drones for inspections, mapping, site documentation, or a fleet? Tell us what you need to see or measure and where you plan to operate. An evaluation can help you decide whether aerial imagery and a proposed aircraft configuration fit your workflow.',
+      points: ['Ask which aircraft and payload options could fit your application', 'Describe what a useful demonstration should show at your site', 'Request a quote and ask about availability, training, and support'],
+      cta: 'Open the commercial sales inquiry form'
     },
     military: {
       title: 'Evaluate drones for your program.',
       description: 'Share general, unclassified requirements to discuss whether an aircraft could fit your mission and purchasing process. Ask what performance and documentation need further review.',
-      points: ['Describe your operating environment in general terms', 'Identify performance and documentation questions', 'Discuss evaluation and acquisition next steps']
+      points: ['Describe your operating environment in general terms', 'Identify performance and documentation questions', 'Discuss evaluation and acquisition next steps'],
+      cta: 'Open the government inquiry form'
     }
   };
 
@@ -59,6 +61,8 @@
       li.textContent = text;
       return li;
     }));
+    $('buyer-cta').textContent = content.cta;
+    $('buyer-cta').dataset.request = value;
     form.elements.namedItem('buyerType').value = value;
   }
   tabs.forEach((tab, index) => {
