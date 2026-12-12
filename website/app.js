@@ -16,8 +16,8 @@
     },
     military: {
       title: 'Evaluate drones for your program.',
-      description: 'Share general, unclassified requirements to discuss whether an aircraft could fit your mission and purchasing process. Ask what performance and documentation need further review.',
-      points: ['Describe your operating environment in general terms', 'Identify performance and documentation questions', 'Discuss evaluation and acquisition next steps'],
+      description: 'Considering a drone for site inspection, mapping, or another unclassified application? Share the operating conditions and the information your team needs to assess aircraft fit. Specific capabilities and reliability evidence must be reviewed before any procurement decision.',
+      points: ['Ask about configuration, payload options, and operating limits', 'Request available test evidence, maintenance, and support information', 'Identify documentation, demonstration, and acquisition questions'],
       cta: 'Open the government inquiry form'
     }
   };
@@ -63,6 +63,8 @@
     }));
     $('buyer-cta').textContent = content.cta;
     $('buyer-cta').dataset.request = value;
+    if (value === 'military') $('buyer-cta').dataset.useCase = 'Government evaluation';
+    else delete $('buyer-cta').dataset.useCase;
     form.elements.namedItem('buyerType').value = value;
   }
   tabs.forEach((tab, index) => {
