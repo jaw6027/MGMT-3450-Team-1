@@ -9,14 +9,14 @@
   const tabs = [...document.querySelectorAll('[data-buyer]')];
   const buyerContent = {
     direct: {
-      title: 'A direct line to your next capability.',
-      description: 'Tell us what your operation needs. Explore a platform configuration, plan a demonstration, and discuss a quote directly with the team.',
-      points: ['Your application and operating environment', 'Platform, payload, and support requirements', 'Demonstration and quote planning']
+      title: 'Buy drones for your operation.',
+      description: 'If your company needs aerial inspection, mapping, or a fleet, tell us what the aircraft must do. Discuss the right configuration, a useful demonstration, and a quote before you decide to buy.',
+      points: ['Match aircraft and payload needs to your work', 'Plan a demonstration for your site or workflow', 'Ask about pricing, training, and support']
     },
     military: {
-      title: 'Start with the requirement. Plan the evaluation.',
-      description: 'For government teams, military buyers, and procurement partners: share your evaluation goals and the purchasing process you need to follow.',
-      points: ['General program and integration requirements', 'Evaluation and documentation requests', 'Procurement timeline and next steps']
+      title: 'Evaluate drones for your program.',
+      description: 'Share general, unclassified requirements to discuss whether an aircraft could fit your mission and purchasing process. Ask what performance and documentation need further review.',
+      points: ['Describe your operating environment in general terms', 'Identify performance and documentation questions', 'Discuss evaluation and acquisition next steps']
     }
   };
 
