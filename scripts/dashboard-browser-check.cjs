@@ -52,6 +52,7 @@ async function main() {
     await page.getByRole('link',{name:/Real prospect database/i}).first().click();
     await waitText('#prospect-connection', 'Outreach connected');
     assert.equal(await text('#fp-count'), '35');
+    assert.match(await text('#fp-catalog-summary'), /50 real-company prospects · 35 in California · 20 California Non-military · 15 not yet rechecked/);
     await pick('#fp-market','Non-military');
     await pick('#fp-quality','Public contact listed');
     assert.equal(await text('#fp-count'), '20');

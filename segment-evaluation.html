@@ -93,7 +93,7 @@
 </section>
 <section id="fp-prospects" hidden></section>
 <section id="fp-shortlist" hidden></section>
-<p id="fp-save-status" class="muted" role="status">Monitoring-option worksheets stay in this browser. Prospect reviews and nominations save to the connected workspace.</p><div class="foot"><span>42 real-company prospects · 27 California records checked Nov 15–16, 2026 · 15 await recheck</span><span>Initial research · No verified buying intent</span></div>
+<p id="fp-save-status" class="muted" role="status">Monitoring-option worksheets stay in this browser. Prospect reviews and nominations save to the connected workspace.</p><div class="foot"><span id="fp-catalog-summary">Research catalog totals loading…</span><span>Initial research · No verified buying intent</span></div>
 </main>
 <script src="dashboard/prospect-catalog.js"></script>
 <script src="dashboard/prospect-model.js"></script>
@@ -133,6 +133,8 @@ function drawOptions(){const a=assessment();['fit','access','pilot'].forEach((k,
 function drawDirectory(rows){const list=rows.filter(x=>state.directory==='all'||x.segment===state.directory);$('#fp-directory-count').textContent=list.length+' companies · Public-source prospects; buying intent remains unknown.';$('#fp-companies').innerHTML=list.length?list.map(x=>'<article class="company"><div><p class="company-name">'+esc(x.name)+'</p><p class="muted">'+esc(x.city+', '+x.state+' · '+names[x.segment])+'</p><p>'+esc(x.focus)+'</p><div class="sources"><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Business evidence ↗</a><a href="'+esc(x.locationSourceUrl)+'" target="_blank" rel="noopener noreferrer">Location evidence ↗</a><span>Reviewed '+esc(x.researchDate)+'</span></div></div><div><span class="badge">'+esc(x.marketUse)+'</span></div></article>').join(''):'<p>No researched companies match these filters. This does not establish that no companies exist.</p>';}
 function render(){
 $('#fp-quality').value=state.quality;$('#fp-outreach').value=state.outreach;$('#fp-state').value=state.geo;$('#fp-market').value=state.market;if($('#fp-search').value!==state.search)$('#fp-search').value=state.search;$('#fp-eval-segment').value=state.segment;$('#fp-directory-segment').value=state.directory;
+const california=data.filter(x=>x.state==='CA');
+$('#fp-catalog-summary').textContent=`${data.length} real-company prospects · ${california.length} in California · ${california.filter(x=>x.marketUse==='Non-military').length} California Non-military · ${data.filter(x=>!x.reviewedAt).length} not yet rechecked`;
 const rows=filtered();$('#fp-count').textContent=rows.length;$('#fp-segments').textContent=new Set(rows.map(x=>x.segment)).size+' / 7';$('#fp-states').textContent=new Set(rows.map(x=>x.state)).size;
 ['compare','options','directory','prospects','shortlist'].forEach(v=>{$('#fp-'+v).hidden=state.view!==v;root.querySelector('[data-view="'+v+'"]').setAttribute('aria-pressed',String(state.view===v));});
 $('#fp-segment-rows').innerHTML=segments.map(s=>{const r=rows.filter(x=>x.segment===s);return '<tr><td class="segment">'+esc(names[s])+'</td><td>'+r.length+'</td>'+['Military/defense','Non-military','Both','Not yet verified'].map(m=>'<td>'+r.filter(x=>x.marketUse===m).length+'</td>').join('')+'<td><button type="button" data-explore="'+esc(s)+'">Evaluate</button></td></tr>';}).join('');

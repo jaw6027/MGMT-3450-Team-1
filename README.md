@@ -45,6 +45,14 @@ Use [draft PR #7](https://github.com/jaw6027/MGMT-3450-Team-1/pull/7) as the com
 - Compare and Rate prospects now use the same readiness and score rules. A blocker from either reviewer suppresses the score; **Not a fit** and **Do not contact** records sort last. The comparison CSV carries the outreach status and pause flag.
 - Save outreach from **Real prospect database**. A confirmation names the prospect and tells you when it moved out of your current filter. Reopen after a reload to confirm the status, owner, next action date and note persisted. Saved outreach is local to the running server and does not send messages.
 
+#### Five-minute teammate check
+
+1. Check out `feature/real-drone-operator-prospects`. With Node.js 24, run `node server.cjs`, then open `http://127.0.0.1:8765/sales.html#customers`.
+2. Open **Real prospect database**. Select **California**, **Non-military**, and **Public contact listed**. Expect **20** prospects. Search for `Carlsbad Strata`; expect one matching card with a public contact.
+3. On a disposable local copy, use **Manage outreach** for Strata UAV. Save status **Researching**, a test owner, a future follow-up date, and a note clearly labeled **TEST ONLY**. Reload, reopen the card, and check all four fields. Do not send outreach or add test data to a shared database.
+4. In **Compare segments**, group by **Documented market** (the grouping control may read **Military-market focus**), select the Non-military bar, then clear the group. In **Rate prospects**, an unrated record should have no numeric score. The automated browser check below exercises ranking and reviewer blockers with disposable ratings.
+5. Report **pass** or the first mismatch to the team, with browser/version and what you expected to see. The public browse-only preview is not a substitute for the save-and-reload check.
+
 Optional Chromium regression check (Node.js 24; the dashboard itself still needs no packages):
 
 ```sh
