@@ -7,16 +7,31 @@ const catalog=require('../dashboard/prospect-catalog.js');
 const M=require('../dashboard/prospect-model.js');
 const input=revision=>({revision,outreachStatus:'Researching',owner:'Team 1',lastContact:'',nextActionDate:'2026-12-01',notes:'Confirm an engineering contact.',dataIssue:false});
 test('California records have dated evidence and public contacts; other states remain pending',()=>{
-  const ca=catalog.filter(p=>p.state==='CA');assert.equal(ca.length,27);assert.equal(new Set(catalog.map(p=>p.key)).size,catalog.length);
+  const ca=catalog.filter(p=>p.state==='CA');assert.equal(ca.length,35);assert.equal(new Set(catalog.map(p=>p.key)).size,catalog.length);
   for(const p of ca){
     for(const k of ['activityEvidenceUrl','marketEvidenceUrl','locationSourceUrl','contactUrl'])assert.ok(new URL(p[k]).protocol.startsWith('http'));
-    assert.ok(['2026-11-15','2026-11-16'].includes(p.reviewedAt));assert.equal(p.contactCheckedAt,p.reviewedAt);assert.equal(p.buyingIntent,'Unknown');
+    assert.ok(['2026-11-15','2026-11-16','2026-12-14'].includes(p.reviewedAt));assert.equal(p.contactCheckedAt,p.reviewedAt);assert.equal(p.buyingIntent,'Unknown');
     assert.equal((Date.parse(p.reviewDue)-Date.parse(p.reviewedAt))/86400000,90);
     assert.ok(p.locationNote&&p.marketNote&&p.fitHypothesis&&p.contactType);
   }
   assert.equal(catalog.filter(p=>!p.reviewedAt).length,15);
   assert.equal(ca.find(p=>p.key==='vantage-robotics').marketUse,'Both');
   assert.equal(ca.find(p=>p.key==='inspired-flight-technologies').marketUse,'Both');
+});
+test('December civilian prospects have usable public business routes and no assumed buying intent',()=>{
+  const added=catalog.filter(p=>p.reviewedAt==='2026-12-14');
+  assert.equal(added.length,8);
+  const store=openProspectStore(':memory:',catalog);try{
+    const seeded=store.read().prospects;
+    for(const p of added){
+      assert.equal(p.state,'CA');assert.equal(p.marketUse,'Non-military');assert.equal(p.buyingIntent,'Unknown');
+      assert.ok(p.contactEmail||p.contactPhone);assert.ok(M.matches(p,'Public contact listed'));
+      if(p.contactEmail)assert.equal(new URL(p.contactEmailSourceUrl).protocol,'https:');
+      const saved=seeded.find(x=>x.key===p.key);
+      assert.equal(saved.outreachStatus,'Not contacted');assert.equal(saved.contactUrl,p.contactUrl);
+      assert.equal(saved.contactPhone,p.contactPhone);assert.equal(saved.contactEmail,p.contactEmail);
+    }
+  }finally{store.close();}
 });
 test('verification expiry and issue flags do not turn unknowns into verified companies',()=>{
   const p=catalog[0];assert.equal(M.quality(p,'2026-11-15'),'Sources checked');

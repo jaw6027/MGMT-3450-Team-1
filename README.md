@@ -1,5 +1,11 @@
 # Flightpath — drone company website and sales workspaces
 
+## Civilian prospect expansion — December 14, 2026
+
+Eight sourced California prospects bring the directory to 50 organizations, including 35 in California. The new records cover agricultural drone operators, aerial inspection firms and a utility drone program. They include published business contact channels, source links and a specific qualification question. All are uncontacted prospects; buying interest is unknown.
+
+Run `node server.cjs`, open `/sales.html`, and choose **Real prospect database**. Select **California** and **Non-military**, or use **Public contact listed** to limit the view to records with a published contact route. Existing records and outreach notes are retained.
+
 ## California drone operator expansion — November 16, 2026
 
 Eight additional real businesses now seed the persistent prospect database: PG&E, Southern California Edison, Birds Eye Aerial Drones, UAV-IQ, Apollo Drone Services, West Coast Drone Operations, Alterpex and Aeronex. Reviewed programs cover utilities, infrastructure and construction inspection, agricultural biological control and exterior cleaning. All eight are labeled Non-military for the civilian programs reviewed; this is not a certification that the businesses never work with defense customers. Existing military and dual-use prospects remain available.
@@ -24,7 +30,7 @@ Team reviews persist in a **separate SQLite sidecar**, defaulting to `.local/cus
 
 The revision-guarded `GET/HEAD/PUT /api/segment-reviews` endpoint uses the same JSON, local-host and same-origin write checks as customer edits. Conflicts and connection errors preserve the form; refresh reviews and explicitly save again after reviewing the conflict. The page reads CRM data but never writes customer records. It makes no changes to the existing customer schema, records, marketing or forecasts.
 
-The research catalog began with PR #2's 34 companies in `dashboard/prospect-catalog.js` (original `database/us-prospects.json` at commit `5e1ea4b4ed2905cfd4877dcc49c99b60b57895b1`). The catalog now contains 42 companies: 19 California records checked November 15, 2026, eight new California operators checked November 16, and 15 other-state records still awaiting recheck. Reviewed records include evidence, public business channels, review dates and separate persistent outreach tracking. This does not merge or replace PR #2 or refresh sources automatically. Direct Air Force and Navy offices are absent from this company-only catalog. Private defense contractors remain civilian organizations; market labels describe documented applications. The existing 37-company classroom CRM stays clearly labeled as sample data. Linked catalog records are counted once if a future CRM response supplies `publicProspect.key`.
+The research catalog began with PR #2's 34 companies in `dashboard/prospect-catalog.js` (original `database/us-prospects.json` at commit `5e1ea4b4ed2905cfd4877dcc49c99b60b57895b1`). The catalog now contains 50 companies: 19 California records checked November 15, 2026, eight checked November 16, eight checked December 14, and 15 other-state records still awaiting recheck. Reviewed records include evidence, public business channels, review dates and separate persistent outreach tracking. This does not merge or replace PR #2 or refresh sources automatically. Direct Air Force and Navy offices are absent from this company-only catalog. Private defense contractors remain civilian organizations; market labels describe documented applications. The existing 37-company classroom CRM stays clearly labeled as sample data. Linked catalog records are counted once if a future CRM response supplies `publicProspect.key`.
 
 The original vibration, structural bending, temperature and combined monitoring-option worksheets remain available and saved per segment in each browser. Those worksheets are separate from server-saved prospect reviews. Filter selections, comparison preferences and weights are also browser-local.
 
@@ -318,7 +324,7 @@ database**, or open `/segment-evaluation.html#directory` directly. This director
 contains real-company research and does not insert fictional opportunities or
 contacts into the real prospect records. The existing sample CRM remains available.
 
-The initial catalog contained 34 companies across 9 states. The current catalog contains 42 companies, including 27 in California. On November 15, 2026,
+The initial catalog contained 34 companies across 9 states. The current catalog contains 50 companies, including 35 in California. On November 15, 2026,
 the 19 California entries were rechecked against company-owned sources (including
 an official corporate GitHub profile) and issuer filings. Each includes separate
 activity, market, location and contact evidence, review dates, an unconfirmed fit
