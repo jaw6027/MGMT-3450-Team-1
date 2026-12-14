@@ -34,7 +34,26 @@ The research catalog began with PR #2's 34 companies in `dashboard/prospect-cata
 
 The original vibration, structural bending, temperature and combined monitoring-option worksheets remain available and saved per segment in each browser. Those worksheets are separate from server-saved prospect reviews. Filter selections, comparison preferences and weights are also browser-local.
 
-Validation: `node --test database/segment-evaluation.test.cjs` covers weighted scoring, unknowns, evidence coverage, deduplication, segment denominators, CSV escaping, persistence, separate reviewers, stale-write rollback, validation, HTTP authorization/origin checks and preservation of the CRM response. The new real-prospect API and store tests also cover research updates, contact evidence, recheck dates, outreach persistence, conflict rejection, validation and CRM preservation. Browser visual/interaction checks for the latest additions are pending because this environment blocks Chromium startup.
+Validation: `node --test database/segment-evaluation.test.cjs` covers weighted scoring, unknowns, evidence coverage, deduplication, segment denominators, CSV escaping, persistence, separate reviewers, stale-write rollback, validation, HTTP authorization/origin checks and preservation of the CRM response. The new real-prospect API and store tests also cover research updates, contact evidence, recheck dates, outreach persistence, conflict rejection, validation and CRM preservation. The browser smoke test below covers the live entry point and saved workflows.
+
+
+### Dashboard feedback and browser review
+
+Use [draft PR #7](https://github.com/jaw6027/MGMT-3450-Team-1/pull/7) as the combined dashboard review branch. It already includes the commits from PRs #3–#5, so they do not need to be applied separately to review this dashboard. PR #2 supplied the original catalog snapshot; later evidence and contacts are maintained in this draft. No other pull request needs to be changed for this review.
+
+- Use **California**, **Non-military**, **Public contact listed** and a search such as `Carlsbad Strata`. Search terms now work the same way in the directory, research totals and comparison. **Reset prospect filters** restores the California-first defaults without changing saved reviews.
+- Compare and Rate prospects now use the same readiness and score rules. A blocker from either reviewer suppresses the score; **Not a fit** and **Do not contact** records sort last. The comparison CSV carries the outreach status and pause flag.
+- Save outreach from **Real prospect database**. A confirmation names the prospect and tells you when it moved out of your current filter. Reopen after a reload to confirm the status, owner, next action date and note persisted. Saved outreach is local to the running server and does not send messages.
+
+Optional Chromium regression check (Node.js 24; the dashboard itself still needs no packages):
+
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node scripts/dashboard-browser-check.cjs
+```
+
+The check starts a loopback server with a disposable SQLite database and verifies the sales-page links, combined filters, group drill-down, CSVs, changes to weighted ranking, cross-reviewer blockers, outreach saves across reload, and the narrow layout. Test ratings and notes are fixtures only; they never touch a working dashboard or reach a prospect. Set `FLIGHTPATH_CHROMIUM_PATH` only if using an existing compatible Chromium executable.
 
 
 ## Company website and sales inquiries

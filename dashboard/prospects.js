@@ -17,13 +17,13 @@
     #flightpath-draft #prospect-outreach input[type=checkbox]{width:18px;min-height:18px}
     #flightpath-draft #prospect-outreach::backdrop{background:#15283a99}
   `;root.append(style);
-  $('#fp-directory').insertAdjacentHTML('afterbegin',`<h2>Real prospect database</h2><p class="notice">Public-source research, separate from the fictional CRM. California sources were checked November 15, 2026; other states await recheck. Published contact channels have not been tested. A civilian label describes reviewed offerings, not proof of no military activity. Sources checked is not a legal operating-status certification or a confirmed customer need.</p><div class="toolbar" style="margin:14px 0"><button type="button" id="prospect-refresh">Refresh saved outreach</button><p id="prospect-connection" role="status">Connecting to saved outreach…</p></div><p id="prospect-quality-summary" class="muted" aria-live="polite"></p>`);
+  $('#fp-directory').insertAdjacentHTML('afterbegin',`<h2>Real prospect database</h2><p class="notice">Public-source research, separate from the fictional CRM. Each record shows when its sources were last checked and when recheck is due. Published contact channels have not been tested. A civilian label describes reviewed offerings, not proof of no military activity. Sources checked is not a legal operating-status certification or a confirmed customer need.</p><div class="toolbar" style="margin:14px 0"><button type="button" id="prospect-refresh">Refresh saved outreach</button><p id="prospect-connection" role="status" tabindex="-1">Connecting to saved outreach…</p></div><p id="prospect-quality-summary" class="muted" aria-live="polite"></p>`);
   root.insertAdjacentHTML('beforeend','<dialog id="prospect-outreach" aria-labelledby="prospect-outreach-title"></dialog>');
   const dialog=$('#prospect-outreach');
   const old=$('#fp-export'),exportButton=old.cloneNode(true);old.replaceWith(exportButton);
   function matching(){
-    const q=$('#fp-search').value.trim().toLowerCase(),geo=$('#fp-state').value,market=$('#fp-market').value,segment=$('#fp-directory-segment').value,quality=$('#fp-quality').value,status=$('#fp-outreach').value;
-    return FlightpathProspects.filter(p=>(geo==='all'||p.state===geo)&&(market==='all'||p.marketUse===market)&&(segment==='all'||p.segment===segment)&&M.matches(p,quality)&&(status==='all'||(p.outreachStatus||'Not contacted')===status)&&(!q||[p.name,p.city,p.focus,p.segment,p.contactEmail,p.contactPhone,p.notes].join(' ').toLowerCase().includes(q)));
+    const q=$('#fp-search').value,geo=$('#fp-state').value,market=$('#fp-market').value,segment=$('#fp-directory-segment').value,quality=$('#fp-quality').value,status=$('#fp-outreach').value;
+    return FlightpathProspects.filter(p=>(geo==='all'||p.state===geo)&&(market==='all'||p.marketUse===market)&&(segment==='all'||p.segment===segment)&&M.matches(p,quality)&&(status==='all'||(p.outreachStatus||'Not contacted')===status)&&M.matchesSearch(p,q));
   }
   function draw(){
     const list=matching();
@@ -56,7 +56,11 @@
       try{
         const r=await fetch('/api/prospects/'+encodeURIComponent(editing.key),{method:'PUT',headers:{'Content-Type':'application/json','X-Customer-Write':'1'},body:JSON.stringify(payload)}),body=await r.json();
         if(!r.ok)throw Error(body.error||'Outreach was not saved.');
-        FlightpathProspects.splice(0,FlightpathProspects.length,...body.prospects);dirty=false;dialog.close();redraw();$('#prospect-connection').textContent='Outreach saved to this running server. No message was sent.';
+        FlightpathProspects.splice(0,FlightpathProspects.length,...body.prospects);dirty=false;dialog.close();redraw();
+        const saved=body.prospects.find(p=>p.key===editing.key),status=$('#prospect-connection');
+        const visible=matching().some(p=>p.key===editing.key);
+        status.textContent='Outreach saved for '+(saved?.name||'this prospect')+'. No message was sent.'+(visible?'':' This prospect no longer matches the current filters.');
+        status.focus();
       }catch(error){$('#prospect-save-error').textContent=error.message+' Your form is preserved. If there is a conflict, copy your notes, cancel and refresh before reopening.';}
       finally{button.disabled=!connected;}
     });
